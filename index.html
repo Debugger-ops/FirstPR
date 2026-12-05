@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FirstPR — find open-source issues you can actually fix</title>
+  <meta name="description" content="FirstPR finds beginner-friendly open-source issues on GitHub, ranks them by how likely you are to land a PR, and tracks your contributions.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="FirstPR home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="6" cy="18" r="2.5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="18" cy="18" r="2.5" stroke="currentColor" stroke-width="2"/>
+          <path d="M6 8.5v7M18 15.5V10a3 3 0 0 0-3-3h-3m0 0 2-2m-2 2 2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>FirstPR</span>
+      </a>
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button role="tab" id="tab-discover" aria-selected="true" aria-controls="discover">Discover</button>
+        <button role="tab" id="tab-tracker" aria-selected="false" aria-controls="tracker">My tracker <span id="tracker-count" class="pill">0</span></button>
+      </nav>
+      <button id="theme-toggle" class="ghost" type="button" aria-label="Switch theme" title="Switch theme">Theme</button>
+      <button id="open-settings" class="ghost" type="button">GitHub token</button>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section id="discover" role="tabpanel" aria-labelledby="tab-discover">
+      <div class="hero">
+        <h1>Find an issue you can actually fix.</h1>
+        <p>Live <code>good first issue</code> listings from GitHub, ranked by how open they are to a newcomer: quiet threads, recent activity, a clear description, no one assigned.</p>
+      </div>
+
+      <form id="filters" class="filters" autocomplete="off">
+        <label>Language
+          <select id="f-lang"></select>
+        </label>
+        <label>Label
+          <select id="f-label">
+            <option>good first issue</option>
+            <option>help wanted</option>
+            <option>beginner friendly</option>
+            <option>first-timers-only</option>
+            <option>documentation</option>
+          </select>
+        </label>
+        <label>Keyword <span class="hint">(topic, framework…)</span>
+          <input id="f-keyword" type="search" placeholder="e.g. react, cli, docs">
+        </label>
+        <label>Difficulty
+          <select id="f-diff">
+            <option value="">Any</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+        </label>
+        <label>Sort by
+          <select id="f-sort">
+            <option value="match">Best match (FirstPR score)</option>
+            <option value="created">Newest</option>
+            <option value="updated">Recently active</option>
+            <option value="comments">Fewest comments</option>
+          </select>
+        </label>
+        <button class="primary" type="submit">Find issues</button>
+      </form>
+
+      <div class="status" role="status" aria-live="polite">
+        <span id="status-text">Pick a language and hit “Find issues”.</span>
+        <span id="rate" class="pill muted" hidden></span>
+        <button id="share" class="ghost" type="button" title="Copy a link to this search">Copy link</button>
+      </div>
+
+      <ul id="results" class="cards" aria-busy="false"></ul>
+      <div class="more"><button id="more" class="ghost" type="button" hidden>Load more</button></div>
+    </section>
+
+    <section id="tracker" role="tabpanel" aria-labelledby="tab-tracker" hidden>
+      <div class="hero small">
+        <h1>My contributions</h1>
+        <ul id="tracker-stats" class="stats" aria-label="Tracker statistics"></ul>
+        <p id="tracker-summary">Save issues from Discover and move them across as you work.</p>
+        <div class="row">
+          <button id="export" class="ghost" type="button">Export JSON</button>
+          <label class="ghost file">Import JSON<input id="import" type="file" accept="application/json" hidden></label>
+        </div>
+      </div>
+      <div id="board" class="board"></div>
+    </section>
+  </main>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>GitHub token <span class="hint">(optional)</span></h2>
+      <p>Without a token GitHub allows about 10 searches a minute and 60 requests an hour from your IP. A token raises that. Create a <strong>fine-grained</strong> token with <em>public repositories, read-only</em> access and no extra permissions.</p>
+      <p class="hint">The token is stored only in this browser (localStorage) and is sent only to api.github.com.</p>
+      <input id="token" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+      <div class="row end">
+        <button value="clear" class="ghost" id="token-clear" type="button">Remove</button>
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="save" class="primary" id="token-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="wrap foot">
+    <p>Data from the GitHub REST API. Always read the project’s <code>CONTRIBUTING.md</code> and comment on the issue before you start.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
