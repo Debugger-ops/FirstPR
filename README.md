@@ -175,5 +175,3 @@ Good first contributions: a new label option, more languages in `LANGS`, scoring
 - [ ] Email/Discord digest of new matching issues (GitHub Actions cron)
 - [ ] Check for `CONTRIBUTING.md` and flag repos with contributor guides
 - [ ] Detect "I'll take this" claim comments and downrank claimed issues
-# FirstPR
-# FirstPR
