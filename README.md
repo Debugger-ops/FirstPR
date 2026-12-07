@@ -2,7 +2,7 @@
 
 Find open-source issues you can actually fix. FirstPR pulls live `good first issue` listings from GitHub, ranks them by how open they are to a newcomer, and lets you track each one from "saved" to "merged".
 
-No build step, no backend, no dependencies. Plain HTML, CSS and JS.
+No backend and no runtime dependencies. Plain HTML and CSS, with the app written in TypeScript (compiled to `dist/app.js`, which is committed so GitHub Pages works without a build).
 
 ## Features
 
@@ -13,11 +13,22 @@ No build step, no backend, no dependencies. Plain HTML, CSS and JS.
 | FirstPR score | 0-100 "how open is this to a newcomer" rating on every card, with warning flags (busy thread, stale, thin description) |
 | Difficulty | Easy / Medium / Hard heuristic, filterable |
 | Tracker | Kanban board: Saved → Working on it → PR opened → Merged, with per-issue notes |
+| Tracker stats | Tracked, in progress, PRs opened, merged, merge rate, average days from save to merge |
+| Share a search | **Copy link** puts your filters in the URL (`?lang=Python&label=help+wanted&keyword=cli`); opening it restores them |
 | Backup | Export / import the tracker as JSON (`firstpr-tracker.json`) |
 | Token | Optional GitHub token to raise the rate limit |
 | Accessibility | Skip link, ARIA tabs, labelled controls, native `<dialog>`, `prefers-reduced-motion` respected |
-| Theme | Follows your OS light/dark preference |
+| Theme | Follows your OS light/dark setting; the **Theme** button overrides it and remembers the choice |
 | Rate-limit display | Shows remaining API calls after each search |
+
+## Build
+
+```bash
+npm install
+npm run build      # src/app.ts -> dist/app.js
+npm run watch      # rebuild on change
+npm run typecheck  # type errors only
+```
 
 ## Run locally
 
@@ -105,6 +116,7 @@ The remaining quota (`API calls left: N/limit`) is shown next to the status line
 |---|---|---|
 | Tracker (saved issues, status, notes) | `localStorage` key `firstpr.tracker` | No |
 | Last-used filters | `localStorage` key `firstpr.filters` | No |
+| Theme override | `localStorage` key `firstpr.theme` | No |
 | GitHub token | `localStorage` key `firstpr.token` | Only as an `Authorization` header to `api.github.com` |
 
 - There is no backend, analytics or tracking.
@@ -118,9 +130,9 @@ The remaining quota (`API calls left: N/limit`) is shown next to the status line
 |---|---|
 | `index.html` | Markup: header tabs, filter form, results list, tracker board, token dialog |
 | `styles.css` | All styling, responsive layout |
-| `app.js` | Search, scoring, rendering, tracker, import/export, settings (single IIFE, no globals) |
+| `src/app.ts` | Search, scoring, rendering, tracker, import/export, settings (single IIFE, no globals) |
 
-Key functions in `app.js`:
+Key functions in `src/app.ts`:
 
 | Function | Purpose |
 |---|---|
@@ -128,7 +140,9 @@ Key functions in `app.js`:
 | `analyse` | Score, difficulty and flags for one issue |
 | `normalize` | Map the API payload to the shape the UI uses |
 | `render` / `card` | Results list |
-| `renderTracker` / `trackerCard` | Kanban board |
+| `renderTracker` / `renderStats` / `trackerCard` | Kanban board and stats row |
+| `syncUrl` / `applyUrlFilters` / `copyLink` | Shareable search URLs |
+| `applyTheme` / `toggleTheme` | Light/dark override |
 | `exportTracker` / `importTracker` | JSON backup and restore (import validates every entry) |
 
 ## Troubleshooting
@@ -146,7 +160,7 @@ Key functions in `app.js`:
 
 1. Fork and clone the repo.
 2. Run it locally (see above). There is no build, so edit and refresh.
-3. Keep it dependency-free: plain HTML, CSS and JS.
+3. Keep it free of runtime dependencies. Edit `src/app.ts`, run `npm run build`, and commit the updated `dist/`.
 4. Before opening a PR: test keyboard navigation, try with and without a token, and confirm export → import round-trips.
 5. Open a PR describing what changed and why.
 
@@ -157,10 +171,9 @@ Good first contributions: a new label option, more languages in `LANGS`, scoring
 - [ ] Repo health signals (stars, last release, merged-PR turnaround) via `/repos/{owner}/{repo}`
 - [ ] "Skill match": rank by your saved languages and topics
 - [ ] GitHub OAuth device flow + sync tracker across devices
+- [x] Shareable filter URLs, manual theme toggle, tracker stats
 - [ ] Email/Discord digest of new matching issues (GitHub Actions cron)
 - [ ] Check for `CONTRIBUTING.md` and flag repos with contributor guides
 - [ ] Detect "I'll take this" claim comments and downrank claimed issues
-- [ ] Manual theme toggle (currently follows the OS setting)
-- [ ] Shareable filter URLs (state in query string)
-- [ ] Tracker stats: issues per status, merge rate, time-to-merge
+# FirstPR
 # FirstPR
